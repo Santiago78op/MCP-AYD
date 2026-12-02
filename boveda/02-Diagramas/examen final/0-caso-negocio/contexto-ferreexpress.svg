@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 0 1800 1202" width="1800" height="1202" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><polygon points="0,0 12,6 0,12" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/></marker><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><polygon points="0,0 10,5 0,10" fill="#1e1e1e"/></marker></defs>
+<rect x="-20" y="0" width="1800" height="1202" fill="#ffffff"/>
+<ellipse cx="880.0" cy="600.0" rx="250.0" ry="145.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="880.0" y="583.46" font-size="18" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Sistema FerreExpress</text>
+<text x="880.0" y="605.96" font-size="18" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">de venta omnicanal</text>
+<text x="880.0" y="628.46" font-size="18" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">e inventario</text>
+<rect x="215" y="40" width="270" height="72" rx="12" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="350.0" y="81.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Cliente</text>
+<rect x="745" y="40" width="270" height="72" rx="12" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="880.0" y="71.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Vendedor de</text>
+<text x="880.0" y="91.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">mostrador</text>
+<rect x="1275" y="40" width="270" height="72" rx="12" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="1410.0" y="81.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Gerente</text>
+<rect x="20" y="560" width="270" height="72" rx="12" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="155.0" y="601.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Administrador</text>
+<rect x="1470" y="380" width="270" height="72" rx="12" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="1605.0" y="411.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Pasarela de pagos</text>
+<text x="1605.0" y="431.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">(certificada)</text>
+<rect x="1470" y="750" width="270" height="72" rx="12" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="1605.0" y="781.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Proveedor de</text>
+<text x="1605.0" y="801.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">SMS / email</text>
+<rect x="745" y="1090" width="270" height="72" rx="12" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="880.0" y="1121.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">ERP legado de la</text>
+<text x="880.0" y="1141.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">bodega central</text>
+<line x1="312" y1="112" x2="728" y2="485" stroke="#1e1e1e" stroke-width="1" marker-end="url(#flecha)"/>
+<line x1="781" y1="467" x2="388" y2="112" stroke="#1e1e1e" stroke-width="1" marker-end="url(#flecha)"/>
+<line x1="842" y1="112" x2="850" y2="456" stroke="#1e1e1e" stroke-width="1" marker-end="url(#flecha)"/>
+<line x1="910" y1="456" x2="918" y2="112" stroke="#1e1e1e" stroke-width="1" marker-end="url(#flecha)"/>
+<line x1="1372" y1="112" x2="979" y2="467" stroke="#1e1e1e" stroke-width="1" marker-end="url(#flecha)"/>
+<line x1="1032" y1="485" x2="1448" y2="112" stroke="#1e1e1e" stroke-width="1" marker-end="url(#flecha)"/>
+<line x1="290" y1="578" x2="632" y2="581" stroke="#1e1e1e" stroke-width="1" marker-end="url(#flecha)"/>
+<line x1="632" y1="616" x2="290" y2="614" stroke="#1e1e1e" stroke-width="1" marker-end="url(#flecha)"/>
+<line x1="1470" y1="398" x2="1095" y2="526" stroke="#1e1e1e" stroke-width="1" marker-end="url(#flecha)"/>
+<line x1="1120" y1="558" x2="1470" y2="434" stroke="#1e1e1e" stroke-width="1" marker-end="url(#flecha)"/>
+<line x1="1470" y1="768" x2="1119" y2="642" stroke="#1e1e1e" stroke-width="1" marker-end="url(#flecha)"/>
+<line x1="1095" y1="674" x2="1470" y2="804" stroke="#1e1e1e" stroke-width="1" marker-end="url(#flecha)"/>
+<line x1="880" y1="1090" x2="880" y2="745" stroke="#1e1e1e" stroke-width="1" marker-end="url(#flecha)"/>
+<text x="487.5" y="327.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Búsqueda</text>
+<text x="487.5" y="346.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">y pedido</text>
+<text x="629.0" y="232.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Catálogo, stock</text>
+<text x="629.0" y="251.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">y comprobante</text>
+<text x="791.0" y="278.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Cotización</text>
+<text x="791.0" y="297.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">y reserva</text>
+<text x="989.0" y="278.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Stock y pedidos</text>
+<text x="989.0" y="297.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">por preparar</text>
+<text x="1137.0" y="240.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Umbrales y</text>
+<text x="1137.0" y="259.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">promociones</text>
+<text x="1286.0" y="344.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Ventas y</text>
+<text x="1286.0" y="363.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">alertas de stock</text>
+<text x="461.0" y="544.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Usuarios, roles</text>
+<text x="461.0" y="563.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">y precios</text>
+<text x="460.0" y="636.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Bitácora de</text>
+<text x="460.0" y="655.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">auditoría</text>
+<text x="1267.0" y="413.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Autorización</text>
+<text x="1267.0" y="432.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">del cobro</text>
+<text x="1309.5" y="533.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Solicitud de</text>
+<text x="1309.5" y="552.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">cobro (token)</text>
+<text x="1308.0" y="658.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Estado de</text>
+<text x="1308.0" y="677.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">la entrega</text>
+<text x="1265.0" y="779.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Avisos de pedido</text>
+<text x="1265.0" y="798.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">y promociones</text>
+<text x="959.0" y="910.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Archivo nocturno</text>
+<text x="959.0" y="929.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">de inventario</text>
+</svg>
