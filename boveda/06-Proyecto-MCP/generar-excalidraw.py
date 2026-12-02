@@ -3375,5 +3375,475 @@ SUBCARPETA.update({
 })
 
 
+
+# ==========================================================================
+# EXAMEN FINAL — FerreExpress
+#
+# Fuente unica: spec-ferreexpress.md (scratchpad del examen). Los nombres de
+# componentes, interfaces, nodos y protocolos salen EXACTOS de ahi.
+# Laminas en vertical, letra minima 16 px (estilo-diagramas.md §7, paso 4 bis).
+# ==========================================================================
+FE_LETRA = 16
+
+
+def _fe_comp(x, y, w, h, nombre, ident=""):
+    """Componente (captura 33): «component» arriba, icono arriba a la derecha,
+    nombre centrado y el id del caso abajo."""
+    els = [_rect(x, y, w, h, "#ffffff")]
+    ix, iy = x + w - 26, y + 8
+    els += [_rect(ix, iy, 14, 16, "#ffffff"), _rect(ix - 5, iy + 3, 10, 4, "#ffffff"),
+            _rect(ix - 5, iy + 9, 10, 4, "#ffffff")]
+    els.append(texto("«component»", x + 6, y + 8, w - 40, FE_LETRA, _halo=False))
+    n = len(nombre.split("\n"))
+    els.append(texto(nombre, x + 6, int(y + h / 2 - 17 * 1.25 * n / 2 + 4), w - 12, 17, _halo=False))
+    if ident:
+        els.append(texto(ident, x + 6, y + h - 26, w - 12, FE_LETRA, _halo=False))
+    return els
+
+
+def _fe_arco(cx, cy, r, centro, span):
+    """Receptaculo: arco de `span` grados centrado en el angulo `centro`
+    (0 = derecha, 90 = abajo, 180 = izquierda, 270 = arriba), en tramos rectos
+    cortos para que el .svg y el .excalidraw dibujen lo mismo."""
+    els, pasos = [], 12
+    pts = []
+    for i in range(pasos + 1):
+        a_ = math.radians(centro - span / 2 + span * i / pasos)
+        pts.append((round(cx + r * math.cos(a_), 1), round(cy + r * math.sin(a_), 1)))
+    for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
+        els.append(_base("line", x1, y1, x2 - x1, y2 - y1, points=[[0, 0], [x2 - x1, y2 - y1]]))
+    return els
+
+
+def _fe_bola(cx, cy, prov, nombre=None, lado="der"):
+    """Interfaz PROVISTA: una sola bola, unida por linea llena (`prov`, lista de
+    puntos desde el borde de la bola) al componente que la ofrece. El nombre va
+    arriba de la bola, corrido al costado para no pisar la linea que entra."""
+    els = [_base("ellipse", cx - R_BOLA, cy - R_BOLA, 2 * R_BOLA, 2 * R_BOLA)]
+    els += ruta(prov, punta=None)
+    if nombre:
+        if lado == "der":
+            els.append(texto(nombre, cx + 12, cy - R_BOLA - 30, int(len(nombre) * FE_LETRA * 0.6) + 8,
+                             FE_LETRA, align="left", _halo=False))
+        elif lado == "izq":
+            els.append(texto(nombre, cx - 232, cy - R_BOLA - 30, 220, FE_LETRA, align="right", _halo=False))
+        else:
+            els.append(texto(nombre, cx - 110, cy - R_BOLA - 34, 220, FE_LETRA, _halo=False))
+    return els
+
+
+def _fe_req(puntos, cx, cy, ang, span=180, r=R_COPA):
+    """Un CONSUMIDOR: linea llena desde su componente hasta el vertice de su
+    receptaculo, que abraza la bola desde el lado por el que llega."""
+    fin_ = (round(cx + r * math.cos(math.radians(ang)), 1), round(cy + r * math.sin(math.radians(ang)), 1))
+    return ruta(puntos + [fin_], punta=None) + _fe_arco(cx, cy, r, ang, span)
+
+
+def componentes_ferreexpress():
+    els = [titulo("Diagrama de componentes y conectores: FerreExpress", 20, 40, 1220, 24)]
+    C = _fe_comp
+    # --- bandas
+    for y0, h0, t in [(110, 180, "CLIENTES (FrontEnd)"), (300, 270, "ACCESO"),
+                      (1280, 200, "INFRAESTRUCTURA DE CONEXIÓN"), (1490, 240, "EXTERNOS")]:
+        els.append(_rect(20, y0, 1220, h0, "#fafafa", punteado=True))
+        els.append(texto(t, 30, y0 + 8, 400, FE_LETRA, align="left", _halo=False))
+    # recuadro de grupo de los servicios (es tambien la banda de servicios)
+    els.append(_rect(20, 590, 1220, 670, "#f4f4f4", redondo=True))
+    els.append(texto("SERVICIOS (BackEnd): recuadro de grupo S1-S7\nSOA · capas API / negocio / datos",
+                     30, 1218, 440, FE_LETRA, align="left", _halo=False))
+
+    # --- clientes
+    els += C(40, 150, 200, 110, "Tienda en línea", "C1")
+    els += C(380, 150, 200, 110, "App de mostrador", "C2")
+    els += C(720, 150, 200, 110, "Panel gerencial", "C3")
+    # --- acceso
+    els += C(60, 400, 840, 100, "API Gateway", "G1")
+    els += C(1040, 380, 180, 140, "Servicio de\nIdentidad", "G2")
+    # IApiPlataforma: la provee el API Gateway, la requieren C1, C2, C3
+    els += _fe_bola(480, 350, [(480, 364), (480, 400)], "IApiPlataforma")
+    els += _fe_req([(480, 260)], 480, 350, 270, 80)
+    els += _fe_req([(140, 260), (140, 350)], 480, 350, 180, 80)
+    els += _fe_req([(820, 260), (820, 350)], 480, 350, 0, 80)
+    # IAutenticacion: la provee Identidad, la requiere el API Gateway
+    els += _fe_bola(970, 450, [(984, 450), (1040, 450)], "IAutenticacion", lado="centro")
+    els += _fe_req([(900, 450)], 970, 450, 180)
+
+    # --- servicios, fila A
+    els += C(40, 700, 200, 110, "Servicio de\nCatálogo", "S1")
+    els += C(320, 700, 200, 110, "Servicio de Pedidos\ny Pagos", "S3")
+    els += C(780, 700, 200, 110, "Integración ERP", "S7")
+    els += C(1020, 700, 200, 110, "Servicio de Reportes\ny Auditoría", "S6")
+    # fila B
+    els += C(540, 960, 200, 110, "Servicio de Inventario\ny Reservas", "S2")
+    els += C(1020, 960, 200, 110, "Servicio de\nNotificaciones", "S4")
+    # fila C
+    els += C(180, 1060, 200, 110, "Servicio de Reglas\ny Configuración", "S5")
+
+    # interfaces que el API Gateway consume directo de la fila A
+    els += _fe_bola(140, 650, [(140, 664), (140, 700)], "ICatalogo")
+    els += _fe_req([(140, 500)], 140, 650, 270)
+    els += _fe_bola(420, 650, [(420, 664), (420, 700)], "IPedidos")
+    els += _fe_req([(420, 500)], 420, 650, 270)
+    els += _fe_bola(1120, 650, [(1120, 664), (1120, 700)], "IReportes")
+    els += _fe_req([(880, 500), (880, 545), (1120, 545)], 1120, 650, 270)
+    # IReservas: la provee Inventario y Reservas; la requieren G1, S3, S7
+    els += _fe_bola(640, 890, [(640, 904), (640, 960)], "IReservas")
+    els += _fe_req([(640, 500)], 640, 890, 270, 80)
+    els += _fe_req([(520, 780), (580, 780), (580, 890)], 640, 890, 180, 80)
+    els += _fe_req([(800, 810), (800, 890)], 640, 890, 0, 80)
+    # IReglas: la provee Reglas y Configuración (varilla en diagonal hacia S5);
+    # la requieren G1 (izq), S3 (arriba), S2 (der) y S1 (abajo)
+    els += _fe_bola(420, 1000, [(410, 1010), (360, 1060)], "IReglas", lado="izq")
+    els += _fe_req([(280, 500), (280, 1000)], 420, 1000, 180, 64)
+    els += _fe_req([(420, 810)], 420, 1000, 270, 64)
+    els += _fe_req([(540, 1000)], 420, 1000, 0, 64)
+    els += _fe_req([(80, 810), (80, 1210), (420, 1210)], 420, 1000, 90, 64)
+
+    # --- infraestructura de conexion: colgadas del recuadro de grupo
+    els += C(600, 1370, 240, 100, "Bus de eventos", "B1")
+    els += _fe_bola(720, 1330, [(720, 1344), (720, 1370)], "IPublicarSuscribir")
+    els += _fe_req([(720, 1260)], 720, 1330, 270)
+    els += C(260, 1370, 200, 100, "Observabilidad", "T1")
+    els += _fe_bola(360, 1330, [(360, 1344), (360, 1370)])
+    els += _fe_req([(360, 1260)], 360, 1330, 270)
+
+    # --- externos
+    els += C(400, 1600, 200, 110, "Pasarela de pagos\ncertificada (PCI DSS)", "X1")
+    els += C(800, 1600, 200, 110, "ERP legado de la\nbodega central", "X3")
+    els += C(1030, 1600, 190, 110, "Proveedor de\nSMS / email", "X2")
+    els += _fe_bola(500, 1550, [(500, 1564), (500, 1600)], "IPasarela")
+    els += _fe_req([(500, 810)], 500, 1550, 270)
+    els += _fe_bola(900, 1550, [(900, 1564), (900, 1600)], "IArchivoERP")
+    els += _fe_req([(900, 810)], 900, 1550, 270)
+    els += _fe_bola(1120, 1550, [(1120, 1564), (1120, 1600)], "IMensajeria", lado="izq")
+    els += _fe_req([(1120, 1070)], 1120, 1550, 270)
+    return els
+
+
+DIAGRAMAS["componentes-ferreexpress"] = componentes_ferreexpress
+SUBCARPETA["componentes-ferreexpress"] = "examen final/1-arquitectura"
+
+
+
+def _fe_cubo(x, y, w, h, estereotipo, nombre, d=20, fondo="transparent", tam=17, rotulo=None):
+    """Nodo 3D con letra legible (16-17 px). rotulo=(tx, tw) lo corre a un costado."""
+    els = [_rect(x, y + d, w - d, h - d, fondo)]
+    for (x1, y1, x2, y2) in [(x, y + d, x + d, y), (x + d, y, x + w, y),
+                             (x + w, y, x + w - d, y + d), (x + w, y, x + w, y + h - d),
+                             (x + w, y + h - d, x + w - d, y + h)]:
+        els.append(_base("line", x1, y1, x2 - x1, y2 - y1, points=[[0, 0], [x2 - x1, y2 - y1]]))
+    tx, tw, al = (rotulo[0], rotulo[1], "left") if rotulo else (x + 4, w - d - 8, "center")
+    els.append(texto(estereotipo, tx, y + d + 6, tw, FE_LETRA, align=al, _halo=False))
+    els.append(texto(nombre, tx, y + d + 28, tw, tam, align=al, _halo=False))
+    return els
+
+
+def _fe_rot(t, cx, cy, ancho=None):
+    """Rotulo de conexion centrado en (cx, cy)."""
+    n = len(t.split("\n"))
+    ancho = ancho or max(len(l) for l in t.split("\n")) * 9 + 10
+    return texto(t, int(cx - ancho / 2), int(cy - FE_LETRA * 1.25 * n / 2), ancho, FE_LETRA, _halo=False)
+
+
+def despliegue_ferreexpress():
+    K, P = _fe_cubo, componente
+    EE = "«executionEnvironment»"
+    DV = "«device»"
+    els = [titulo("Diagrama de despliegue: FerreExpress, Fase 1 (una región cloud, 2 zonas de disponibilidad)",
+                  20, 50, 1240, 24)]
+    # --- zonas
+    for x0, y0, w0, h0, t, ty in [(20, 110, 1240, 330, "FrontEnd", 118), (20, 480, 860, 140, "Borde", 488),
+                                  (20, 630, 880, 1330, "BackEnd", 1930), (980, 1030, 280, 440, "Externos", 1038),
+                                  (1040, 1530, 220, 200, "Otra región", 1538)]:
+        els.append(_rect(x0, y0, w0, h0, "#fafafa", punteado=True))
+        els.append(texto(t, x0 + 10, ty, 200, FE_LETRA, align="left", _halo=False))
+    # --- dispositivos cliente
+    for x0, w0, dev, amb, comps in [
+            (40, 380, "Smartphone / PC del cliente", "Navegador", [("Tienda en línea", 260)]),
+            (450, 400, "Tablet de mostrador (12 sucursales)", "Navegador (PWA)",
+             [("App de\nmostrador", 150), ("Base local\n(IndexedDB)", 150)]),
+            (880, 360, "PC del gerente", "Navegador", [("Panel gerencial", 230)])]:
+        els += K(x0, 140, w0, 280, DV, dev)
+        els += K(x0 + 20, 220, w0 - 50 if len(comps) > 1 else w0 - 60, 180, EE, amb, d=12)
+        cx = x0 + 20 + 15
+        for nom, cw in comps:
+            els += P(cx, 312, cw, 64, nom, FE_LETRA)
+            cx += cw + 13
+    # --- borde
+    els += K(40, 510, 280, 100, DV, "CDN (caché de catálogo\ne imágenes)", d=16)
+    els += ruta([(200, 420), (200, 510)], punta=None)
+    els.append(_fe_rot("«HTTPS»", 250, 460))
+    # --- region cloud
+    els += K(40, 660, 860, 1260, DV, "Región cloud\n(nube gestionada)\nzonas A y B", rotulo=(660, 220))
+    els += K(60, 790, 560, 120, EE, "API Gateway gestionado", d=12)
+    els += P(180, 860, 300, 40, "API Gateway", FE_LETRA)
+    els += K(660, 790, 210, 150, EE, "Proveedor de\nidentidad gestionado", d=12, tam=FE_LETRA)
+    els += P(675, 880, 170, 50, "Servicio de\nIdentidad", FE_LETRA)
+    # conexiones de los clientes
+    els += ruta([(360, 420), (360, 790)], punta=None)
+    els.append(_fe_rot("«HTTPS»", 410, 530))
+    els += ruta([(520, 420), (520, 790)], punta=None)
+    els.append(_fe_rot("«HTTPS»\nsincronización\nal reconectar", 595, 530))
+    els += ruta([(1000, 420), (1000, 640), (580, 640), (580, 790)], punta=None)
+    els.append(_fe_rot("«HTTPS»", 1045, 530))
+    # cluster
+    els += K(60, 980, 780, 440, EE, "Clúster de contenedores gestionado\n(autoescalado, instancias repartidas en zona A y B)",
+             d=12, tam=FE_LETRA)
+    S = [("Servicio de\nCatálogo", 0, 0), ("Servicio de Inventario\ny Reservas", 1, 0),
+         ("Servicio de Pedidos\ny Pagos", 2, 0), ("Servicio de Reglas\ny Configuración", 0, 1),
+         ("Servicio de Reportes\ny Auditoría", 1, 1), ("Servicio de\nNotificaciones", 2, 1),
+         ("Integración ERP", 2, 2)]
+    for nom, c, f in S:
+        els += P(80 + c * 250, 1080 + f * 120, 230, 70, nom, FE_LETRA)
+    els += ruta([(300, 910), (300, 980)], punta=None)
+    els.append(_fe_rot("«HTTPS/REST»", 370, 945))
+    # datos e infraestructura gestionada
+    els += K(60, 1460, 205, 160, EE, "Caché gestionada", d=12, tam=FE_LETRA)
+    els += P(75, 1530, 175, 76, "Proyección\nde catálogo\ny stock", FE_LETRA)
+    els += K(285, 1460, 205, 160, EE, "Bus de eventos\ngestionado", d=12, tam=FE_LETRA)
+    els += P(300, 1556, 175, 44, "Bus de eventos", FE_LETRA)
+    els += K(510, 1460, 330, 240, EE, "Base relacional gestionada\n(respaldo continuo)", d=12, tam=FE_LETRA)
+    for i, nom in enumerate(["Primaria (zona A)", "Réplica en espera (zona B)", "Réplica de lectura para reportes"]):
+        els += P(525, 1546 + i * 48, 300, 40, nom, FE_LETRA)
+    els += K(60, 1660, 380, 230, EE, "Almacenamiento de objetos", d=12, tam=FE_LETRA)
+    for i, nom in enumerate(["Bitácora de auditoría (solo agregar)", "Archivos del ERP", "Respaldos"]):
+        els += P(75, 1734 + i * 48, 350, 40, nom, FE_LETRA)
+    els += K(480, 1750, 360, 140, EE, "Logs y métricas gestionados", d=12, tam=FE_LETRA)
+    els += P(560, 1830, 200, 44, "Observabilidad", FE_LETRA)
+    els += ruta([(160, 1420), (160, 1460)], punta=None)
+    els.append(_fe_rot("«TLS»", 205, 1440))
+    els += ruta([(385, 1420), (385, 1460)], punta=None)
+    els.append(_fe_rot("«AMQP»", 435, 1440))
+    els += ruta([(670, 1420), (670, 1460)], punta=None)
+    els.append(_fe_rot("«SQL/TLS»", 740, 1440))
+    # externos (a la altura del servicio que los usa)
+    for (nom, fila, y0, rot) in [("Pasarela de pagos (PCI\nDSS) · recibe solo token", 0, 1064, "«HTTPS»"),
+                                 ("Proveedor SMS/email", 1, 1184, "«HTTPS»"),
+                                 ("Servidor del ERP\n(bodega central, en sitio)\nenvía archivo nocturno", 2, 1304, "«SFTP»")]:
+        els += K(1000, y0, 250, 96 if fila < 2 else 116, DV, nom, d=14, tam=FE_LETRA)
+        yc = 1115 + fila * 120
+        els += ruta([(810, yc), (1000, yc)], punta=None)
+        els.append(_fe_rot(rot, 940, yc - 14))
+    # respaldo hacia otra region
+    els += K(1060, 1570, 190, 110, DV, "Copia de respaldos\nen otra región", d=14, tam=FE_LETRA)
+    els += ruta([(840, 1640), (1060, 1640)], punta=None)
+    els.append(_fe_rot("«replicación de\nrespaldos»", 960, 1612, 140))
+    return els
+
+
+DIAGRAMAS["despliegue-ferreexpress"] = despliegue_ferreexpress
+SUBCARPETA["despliegue-ferreexpress"] = "examen final/1-arquitectura"
+
+
+
+def despliegue_fase2_ferreexpress():
+    K, P = _fe_cubo, componente
+    EE = "«executionEnvironment»"
+    DV = "«device»"
+    els = [titulo("Diagrama de despliegue: FerreExpress, Fase 2 (dos regiones con la misma plantilla)", 20, 50, 1240, 24)]
+    for x0, y0, w0, h0, t, ty in [(20, 100, 420, 300, "FrontEnd", 108), (480, 100, 780, 300, "Borde", 108),
+                                  (20, 440, 1240, 900, "BackEnd", 1312)]:
+        els.append(_rect(x0, y0, w0, h0, "#fafafa", punteado=True))
+        els.append(texto(t, x0 + 10, ty, 200, FE_LETRA, align="left", _halo=False))
+    # panel gerencial consolidado
+    els += K(40, 130, 380, 250, DV, "PC del gerente")
+    els += K(60, 210, 320, 160, EE, "Navegador", d=12)
+    els += P(80, 290, 270, 64, "Panel gerencial consolidado\n(lee Reportes en la región A)", FE_LETRA)
+    # CDN global
+    els += K(760, 160, 380, 100, DV, "CDN global\n(delante de las dos regiones)", d=16)
+    # regiones
+    for x0, nom, espejo in [(40, "Región A (actual)\n12 sucursales + bodega", False),
+                            (700, "Región B (nueva)\n20 sucursales en 3 ciudades", True)]:
+        els += K(x0, 470, 540, 840, DV, nom, rotulo=(x0 + 90, 300))
+        els += K(x0 + 20, 580, 480, 110, EE, "API Gateway gestionado", d=12)
+        els += P(x0 + 120, 642, 260, 40, "API Gateway", FE_LETRA)
+        els += K(x0 + 20, 740, 480, 140, EE, "Clúster de contenedores gestionado", d=12, tam=FE_LETRA)
+        els += P(x0 + 90, 806, 320, 56, "componentes S1-S7\n(sin estado, autoescalado)", FE_LETRA)
+        els += ruta([(x0 + 260, 690), (x0 + 260, 740)], punta=None)
+        els.append(_fe_rot("«HTTPS/REST»", x0 + 330, 715))
+        xc, xb = (x0 + 290, x0 + 20) if espejo else (x0 + 20, x0 + 270)
+        els += K(xc, 940, 210, 150, EE, "Caché gestionada", d=12, tam=FE_LETRA)
+        els += P(xc + 15, 1010, 170, 64, "Proyección de\ncatálogo y stock", FE_LETRA)
+        els += K(xb, 940, 230, 200, EE, "Base relacional\ngestionada", d=12, tam=FE_LETRA)
+        els += P(xb + 15, 1030, 195, 96, "Partición de\ninventario de sus\nsucursales\n(sucursal «hogar»)", FE_LETRA)
+        els += K(x0 + 20, 1170, 480, 110, EE, "Bus de eventos gestionado", d=12, tam=FE_LETRA)
+        els += P(x0 + 140, 1230, 220, 40, "Bus de eventos", FE_LETRA)
+        cxc, cxb = xc + 95, xb + 105
+        els += ruta([(cxc, 880), (cxc, 940)], punta=None)
+        els.append(_fe_rot("«TLS»", cxc + 40, 910))
+        els += ruta([(cxb, 880), (cxb, 940)], punta=None)
+        els.append(_fe_rot("«SQL/TLS»", cxb + 60, 910))
+        xg = x0 + (270 if espejo else 250)
+        els += ruta([(xg, 880), (xg, 1170)], punta=None)
+        els.append(_fe_rot("«AMQP»", xg + (-45 if espejo else 45), 1156))
+    # CDN y panel hacia las regiones
+    els += ruta([(840, 260), (840, 420), (480, 420), (480, 580)], punta=None)
+    els += ruta([(1060, 260), (1060, 580)], punta=None)
+    els.append(_fe_rot("«HTTPS»", 890, 340))
+    els.append(_fe_rot("«HTTPS»", 1110, 330))
+    els += ruta([(100, 380), (100, 580)], punta=None)
+    els.append(_fe_rot("«HTTPS»", 150, 420))
+    # entre regiones
+    els += ruta([(540, 1070), (720, 1070)], punta=None)
+    els.append(_fe_rot("«réplica de\nlectura del\ncatálogo»", 640, 1030, 110))
+    els += ruta([(540, 1240), (720, 1240)], punta=None)
+    els.append(_fe_rot("«replicación\nde eventos»", 640, 1210, 116))
+    return els
+
+
+DIAGRAMAS["despliegue-fase2-ferreexpress"] = despliegue_fase2_ferreexpress
+SUBCARPETA["despliegue-fase2-ferreexpress"] = "examen final/3-fase2"
+
+# --- Caso de negocio (paso 0): core y primera descomposicion, plano del NEGOCIO.
+# Frontera: la venta omnicanal y el inventario multisucursal de FerreExpress.
+# Las areas (Sucursal, Bodega central, Gerencia regional) son ACTORES; las
+# personas (vendedor, gerente, bodeguero) son TRABAJADORES y no se dibujan.
+_FE_NEG = "Venta omnicanal e inventario\nmultisucursal de FerreExpress"
+
+
+def core_negocio_ferreexpress():
+    els = [titulo("CDU de alto nivel (core): plano del negocio", 40, 10, 1400)]
+    EX, EY, EW, EH = 520, 370, 560, 200
+    els += elipse_negocio(EX, EY, EW, EH, _FE_NEG, tam=18)
+    e = _f_elipse(EX, EY, EW, EH)
+    A = [(250, 110, "Cliente"), (750, 90, "Gerencia regional"), (1250, 110, "Sucursal"),
+         (250, 690, "Pasarela de pagos"), (750, 710, "Proveedor de\nSMS / email"),
+         (1250, 690, "Bodega central")]
+    for x, y, n in A:
+        els += actor_negocio(x, y, n, tam=16)
+        els += _une(_f_actor(x, y, True), e)
+    return els
+
+
+# (actor, x, y, [(proceso, lado, f)]) · lado: "izq" se une directo; "arr"/"abj"
+# llega al contorno de arriba/abajo en cx + f*rx, lejos de la diagonal de negocio
+_FE_ACT = [("Cliente", 110, 230, [(0, "izq", 0), (1, "izq", 0)]),
+           ("Pasarela de pagos", 110, 470, [(1, "izq", 0)]),
+           ("Gerencia regional", 110, 700, [(2, "izq", 0)]),
+           ("Proveedor de\nSMS / email", 1210, 480, [(1, "abj", -0.10), (2, "arr", 0.45)]),
+           ("Sucursal", 1210, 720, [(3, "arr", 0.20)]),
+           ("Bodega central", 110, 930, [(3, "izq", 0)])]
+
+
+def descomposicion_ferreexpress():
+    els = [titulo("CDU primera descomposición: plano del negocio", 40, 10, 1400)]
+    EX, EW, EH = 430, 560, 120
+    nombres = ["CUN-01 · Vender y reservar\nen mostrador",
+               "CUN-02 · Vender en línea con retiro\nen tienda o envío a domicilio",
+               "CUN-03 · Promocionar y supervisar\nel desempeño de las sucursales",
+               "CUN-04 · Abastecer y controlar el\ninventario de cada sucursal"]
+    E = []
+    for i, n in enumerate(nombres):
+        y = 180 + i * 220
+        els += elipse_negocio(EX, y, EW, EH, n, tam=16)
+        E.append(_f_elipse(EX, y, EW, EH))
+    for n, x, y, links in _FE_ACT:
+        els += actor_negocio(x, y, n, tam=16)
+        a = _f_actor(x, y, True)
+        for k, lado, f in links:
+            if lado == "izq":
+                els += _une(a, E[k])
+                continue
+            _, cx, cy, rx, ry = E[k]
+            sg = -1 if lado == "arr" else 1
+            x2, y2 = cx + f * rx, cy + sg * ry * math.sqrt(1 - f ** 2)
+            x1, y1 = _borde(a, x2, y2)
+            els += linea(int(x1), int(y1), int(x2), int(y2))
+    return els
+
+
+DIAGRAMAS["cdu-core-ferreexpress"] = core_negocio_ferreexpress
+DIAGRAMAS["cdu-descomposicion-ferreexpress"] = descomposicion_ferreexpress
+SUBCARPETA["cdu-core-ferreexpress"] = "examen final/0-caso-negocio"
+SUBCARPETA["cdu-descomposicion-ferreexpress"] = "examen final/0-caso-negocio"
+
+
+# --- Contexto (notacion de clase): un solo ovalo, entidades alrededor, flujos con nombre.
+CTX_FE = [
+    ("Cliente", "arriba", 215, 40, "Búsqueda\ny pedido", "Catálogo, stock\ny comprobante"),
+    ("Vendedor de\nmostrador", "arriba", 745, 40, "Cotización\ny reserva", "Stock y pedidos\npor preparar"),
+    ("Gerente", "arriba", 1275, 40, "Umbrales y\npromociones", "Ventas y\nalertas de stock"),
+    ("Administrador", "izq", 20, 560, "Usuarios, roles\ny precios", "Bitácora de\nauditoría"),
+    ("Pasarela de pagos\n(certificada)", "der", 1470, 380, "Autorización\ndel cobro", "Solicitud de\ncobro (token)"),
+    ("Proveedor de\nSMS / email", "der", 1470, 750, "Estado de\nla entrega", "Avisos de pedido\ny promociones"),
+    ("ERP legado de la\nbodega central", "abajo", 745, 1090, "Archivo nocturno\nde inventario", None),
+]
+
+
+def contexto_ferreexpress():
+    return contexto_hd(CTX_FE, "Sistema FerreExpress\nde venta omnicanal\ne inventario")
+
+
+# --- CDU expandidos (drivers RF), plano del SISTEMA: un diagrama por proceso de negocio.
+def cdu_expandido_fe_01():
+    return _expandido(
+        "Sistema FerreExpress: CUN-01 Vender y reservar en mostrador", 620,
+        {"CU01": ("L", 120, "CU-01 Explorar el catálogo\ny el stock por sucursal"),
+         "CU04": ("L", 360, "CU-04 Cotizar y reservar\nen mostrador"),
+         "CU10": ("R", 220, "CU-10 Reservar stock\nde forma atómica"),
+         "CU11": ("R", 520, "CU-11 Autenticarse\ncon su rol")},
+        {"VEN": (150, 260, "Vendedor")},
+        [("VEN", "CU01"), ("VEN", "CU04")],
+        [("include", "CU04", "CU10", None, (0, -22)), ("include", "CU04", "CU11", None, (0, 26))])
+
+
+def cdu_expandido_fe_02():
+    return _expandido(
+        "Sistema FerreExpress: CUN-02 Vender en línea", 820,
+        {"CU01": ("L", 90, "CU-01 Explorar el catálogo\ny el stock por sucursal"),
+         "CU02": ("L", 280, "CU-02 Comprar en línea con\nretiro en tienda"),
+         "CU05": ("L", 600, "CU-05 Preparar y entregar\nel pedido"),
+         "CU03": ("R", 90, "CU-03 Pedir envío\na domicilio"),
+         "CU10": ("R", 300, "CU-10 Reservar stock\nde forma atómica"),
+         "CU11": ("R", 480, "CU-11 Autenticarse\ncon su rol"),
+         "CU06": ("R", 680, "CU-06 Avisar pedido listo,\nretrasos y promociones")},
+        {"CLI": (150, 130, "Cliente"), "PAS": (150, 360, "Pasarela\nde pagos"),
+         "VEN": (150, 600, "Vendedor"), "SMS": (1440, 640, "Proveedor de\nSMS / email")},
+        [("CLI", "CU01"), ("CLI", "CU02"), ("PAS", "CU02"), ("VEN", "CU05"), ("SMS", "CU06")],
+        [("extend", "CU03", "CU02", "dirección en zona metropolitana", (60, -10)),
+         ("include", "CU02", "CU10", None, (0, -22)), ("include", "CU02", "CU11", None, (-40, 30)),
+         ("include", "CU05", "CU11", None, (0, 26))])
+
+
+def cdu_expandido_fe_03():
+    return _expandido(
+        "Sistema FerreExpress: CUN-03 Promocionar y supervisar", 660,
+        {"CU07": ("L", 120, "CU-07 Supervisar ventas y\nstock bajo por sucursal"),
+         "CU08": ("L", 400, "CU-08 Ajustar promociones,\numbrales y horarios"),
+         "CU11": ("R", 260, "CU-11 Autenticarse\ncon su rol"),
+         "CU06": ("R", 540, "CU-06 Avisar pedido listo,\nretrasos y promociones")},
+        {"GER": (150, 200, "Gerente"), "ADM": (150, 470, "Administrador"),
+         "SMS": (1440, 500, "Proveedor de\nSMS / email")},
+        [("GER", "CU07"), ("GER", "CU08"), ("ADM", "CU08"), ("SMS", "CU06")],
+        [("include", "CU07", "CU11", None, (0, -22)), ("include", "CU08", "CU11", None, (0, 26))])
+
+
+def cdu_expandido_fe_04():
+    return _expandido(
+        "Sistema FerreExpress: CUN-04 Abastecer y controlar el inventario", 520,
+        {"CU09": ("L", 120, "CU-09 Cargar el inventario\nde la bodega central"),
+         "CU12": ("L", 380, "CU-12 Registrar recepción y\najustes de stock en sucursal"),
+         "CU11": ("R", 380, "CU-11 Autenticarse\ncon su rol")},
+        {"ERP": (150, 110, "ERP legado"), "VEN": (150, 370, "Vendedor")},
+        [("ERP", "CU09"), ("VEN", "CU12")],
+        [("include", "CU12", "CU11", None, (0, -22))])
+
+
+DIAGRAMAS.update({
+    "contexto-ferreexpress": contexto_ferreexpress,
+    "cdu-expandido-fe-01-mostrador": cdu_expandido_fe_01,
+    "cdu-expandido-fe-02-en-linea": cdu_expandido_fe_02,
+    "cdu-expandido-fe-03-promocion": cdu_expandido_fe_03,
+    "cdu-expandido-fe-04-inventario": cdu_expandido_fe_04,
+})
+SUBCARPETA.update({
+    "contexto-ferreexpress": "examen final/0-caso-negocio",
+    "cdu-expandido-fe-01-mostrador": "examen final/1-drivers-rf",
+    "cdu-expandido-fe-02-en-linea": "examen final/1-drivers-rf",
+    "cdu-expandido-fe-03-promocion": "examen final/1-drivers-rf",
+    "cdu-expandido-fe-04-inventario": "examen final/1-drivers-rf",
+})
+
+
 if __name__ == "__main__":
     sys.exit(main())

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 0 1290 700" width="1290" height="700" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><polygon points="0,0 12,6 0,12" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/></marker><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><polygon points="0,0 10,5 0,10" fill="#1e1e1e"/></marker></defs>
+<rect x="90" y="0" width="1290" height="700" fill="#ffffff"/>
+<rect x="420" y="40" width="920" height="620" rx="12" fill="#f5f5f5" stroke="#1e1e1e" stroke-width="2"/>
+<text x="880.0" y="67.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Sistema FerreExpress: CUN-01 Vender y reservar en mostrador</text>
+<ellipse cx="635.0" cy="168.0" rx="165.0" ry="48.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="635.0" y="163.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">CU-01 Explorar el catálogo</text>
+<text x="635.0" y="182.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">y el stock por sucursal</text>
+<ellipse cx="635.0" cy="408.0" rx="165.0" ry="48.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="635.0" y="403.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">CU-04 Cotizar y reservar</text>
+<text x="635.0" y="422.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">en mostrador</text>
+<ellipse cx="1125.0" cy="268.0" rx="165.0" ry="48.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="1125.0" y="263.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">CU-10 Reservar stock</text>
+<text x="1125.0" y="282.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">de forma atómica</text>
+<ellipse cx="1125.0" cy="568.0" rx="165.0" ry="48.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="1125.0" y="563.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">CU-11 Autenticarse</text>
+<text x="1125.0" y="582.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">con su rol</text>
+<ellipse cx="200.0" cy="274.0" rx="14.0" ry="14.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="200" y1="288" x2="200" y2="324" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="176" y1="300" x2="224" y2="300" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="200" y1="324" x2="180" y2="354" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="200" y1="324" x2="220" y2="354" stroke="#1e1e1e" stroke-width="1"/>
+<text x="200.0" y="373.58" font-size="14" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Vendedor</text>
+<line x1="272" y1="301" x2="532" y2="206" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="272" y1="340" x2="496" y2="382" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="753" y1="374" x2="1007" y2="302" stroke="#1e1e1e" stroke-width="1" stroke-dasharray="8 6" marker-end="url(#flecha)"/>
+<text x="880.0" y="305.64" font-size="12" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">«include»</text>
+<line x1="745" y1="444" x2="1015" y2="532" stroke="#1e1e1e" stroke-width="1" stroke-dasharray="8 6" marker-end="url(#flecha)"/>
+<text x="880.0" y="503.64" font-size="12" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">«include»</text>
+</svg>

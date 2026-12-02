@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 0 1510 740" width="1510" height="740" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><polygon points="0,0 12,6 0,12" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/></marker><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><polygon points="0,0 10,5 0,10" fill="#1e1e1e"/></marker></defs>
+<rect x="90" y="0" width="1510" height="740" fill="#ffffff"/>
+<rect x="420" y="40" width="920" height="660" rx="12" fill="#f5f5f5" stroke="#1e1e1e" stroke-width="2"/>
+<text x="880.0" y="67.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Sistema FerreExpress: CUN-03 Promocionar y supervisar</text>
+<ellipse cx="635.0" cy="168.0" rx="165.0" ry="48.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="635.0" y="163.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">CU-07 Supervisar ventas y</text>
+<text x="635.0" y="182.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">stock bajo por sucursal</text>
+<ellipse cx="635.0" cy="448.0" rx="165.0" ry="48.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="635.0" y="443.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">CU-08 Ajustar promociones,</text>
+<text x="635.0" y="462.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">umbrales y horarios</text>
+<ellipse cx="1125.0" cy="308.0" rx="165.0" ry="48.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="1125.0" y="303.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">CU-11 Autenticarse</text>
+<text x="1125.0" y="322.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">con su rol</text>
+<ellipse cx="1125.0" cy="588.0" rx="165.0" ry="48.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="1125.0" y="583.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">CU-06 Avisar pedido listo,</text>
+<text x="1125.0" y="602.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">retrasos y promociones</text>
+<ellipse cx="200.0" cy="214.0" rx="14.0" ry="14.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="200" y1="228" x2="200" y2="264" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="176" y1="240" x2="224" y2="240" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="200" y1="264" x2="180" y2="294" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="200" y1="264" x2="220" y2="294" stroke="#1e1e1e" stroke-width="1"/>
+<text x="200.0" y="313.58" font-size="14" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Gerente</text>
+<ellipse cx="200.0" cy="484.0" rx="14.0" ry="14.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="200" y1="498" x2="200" y2="534" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="176" y1="510" x2="224" y2="510" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="200" y1="534" x2="180" y2="564" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="200" y1="534" x2="220" y2="564" stroke="#1e1e1e" stroke-width="1"/>
+<text x="200.0" y="583.58" font-size="14" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Administrador</text>
+<ellipse cx="1490.0" cy="514.0" rx="14.0" ry="14.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="1490" y1="528" x2="1490" y2="564" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="1466" y1="540" x2="1514" y2="540" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="1490" y1="564" x2="1470" y2="594" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="1490" y1="564" x2="1510" y2="594" stroke="#1e1e1e" stroke-width="1"/>
+<text x="1490.0" y="613.58" font-size="14" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Proveedor de</text>
+<text x="1490.0" y="631.08" font-size="14" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">SMS / email</text>
+<line x1="272" y1="251" x2="505" y2="198" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="272" y1="297" x2="540" y2="409" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="272" y1="522" x2="500" y2="476" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="1418" y1="571" x2="1287" y2="579" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="753" y1="202" x2="1007" y2="274" stroke="#1e1e1e" stroke-width="1" stroke-dasharray="8 6" marker-end="url(#flecha)"/>
+<text x="880.0" y="205.64" font-size="12" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">«include»</text>
+<line x1="753" y1="414" x2="1007" y2="342" stroke="#1e1e1e" stroke-width="1" stroke-dasharray="8 6" marker-end="url(#flecha)"/>
+<text x="880.0" y="393.64" font-size="12" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">«include»</text>
+</svg>

@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -30 1480 1120" width="1480" height="1120" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><polygon points="0,0 12,6 0,12" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/></marker><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><polygon points="0,0 10,5 0,10" fill="#1e1e1e"/></marker></defs>
+<rect x="0" y="-30" width="1480" height="1120" fill="#ffffff"/>
+<text x="40" y="29.4" font-size="20" fill="#1e1e1e" text-anchor="start">CDU primera descomposición: plano del negocio</text>
+<ellipse cx="710.0" cy="240.0" rx="280.0" ry="60.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="710.0" y="222.64" font-size="12" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">«caso de uso de negocio»</text>
+<text x="710.0" y="243.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">CUN-01 · Vender y reservar</text>
+<text x="710.0" y="263.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">en mostrador</text>
+<line x1="858.4" y1="280.2" x2="987.2" y2="216.0" stroke="#1e1e1e" stroke-width="2"/>
+<ellipse cx="710.0" cy="460.0" rx="280.0" ry="60.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="710.0" y="442.64" font-size="12" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">«caso de uso de negocio»</text>
+<text x="710.0" y="463.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">CUN-02 · Vender en línea con retiro</text>
+<text x="710.0" y="483.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">en tienda o envío a domicilio</text>
+<line x1="858.4" y1="500.2" x2="987.2" y2="436.0" stroke="#1e1e1e" stroke-width="2"/>
+<ellipse cx="710.0" cy="680.0" rx="280.0" ry="60.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="710.0" y="662.64" font-size="12" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">«caso de uso de negocio»</text>
+<text x="710.0" y="683.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">CUN-03 · Promocionar y supervisar</text>
+<text x="710.0" y="703.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">el desempeño de las sucursales</text>
+<line x1="858.4" y1="720.2" x2="987.2" y2="656.0" stroke="#1e1e1e" stroke-width="2"/>
+<ellipse cx="710.0" cy="900.0" rx="280.0" ry="60.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="710.0" y="882.64" font-size="12" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">«caso de uso de negocio»</text>
+<text x="710.0" y="903.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">CUN-04 · Abastecer y controlar el</text>
+<text x="710.0" y="923.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">inventario de cada sucursal</text>
+<line x1="858.4" y1="940.2" x2="987.2" y2="876.0" stroke="#1e1e1e" stroke-width="2"/>
+<text x="160.0" y="216.67" font-size="11" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">«actor de negocio»</text>
+<ellipse cx="160.0" cy="244.0" rx="14.0" ry="14.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="160" y1="258" x2="160" y2="294" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="136" y1="270" x2="184" y2="270" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="160" y1="294" x2="140" y2="324" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="160" y1="294" x2="180" y2="324" stroke="#1e1e1e" stroke-width="1"/>
+<text x="160.0" y="345.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Cliente</text>
+<line x1="150.10050506338834" y1="253.89949493661166" x2="169.89949493661166" y2="234.10050506338834" stroke="#1e1e1e" stroke-width="2"/>
+<line x1="232" y1="279" x2="448" y2="261" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="232" y1="308" x2="554" y2="410" stroke="#1e1e1e" stroke-width="1"/>
+<text x="160.0" y="456.67" font-size="11" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">«actor de negocio»</text>
+<ellipse cx="160.0" cy="484.0" rx="14.0" ry="14.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="160" y1="498" x2="160" y2="534" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="136" y1="510" x2="184" y2="510" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="160" y1="534" x2="140" y2="564" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="160" y1="534" x2="180" y2="564" stroke="#1e1e1e" stroke-width="1"/>
+<text x="160.0" y="585.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Pasarela de pagos</text>
+<line x1="150.10050506338834" y1="493.8994949366117" x2="169.89949493661166" y2="474.10050506338837" stroke="#1e1e1e" stroke-width="2"/>
+<line x1="232" y1="516" x2="465" y2="489" stroke="#1e1e1e" stroke-width="1"/>
+<text x="160.0" y="686.67" font-size="11" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">«actor de negocio»</text>
+<ellipse cx="160.0" cy="714.0" rx="14.0" ry="14.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="160" y1="728" x2="160" y2="764" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="136" y1="740" x2="184" y2="740" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="160" y1="764" x2="140" y2="794" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="160" y1="764" x2="180" y2="794" stroke="#1e1e1e" stroke-width="1"/>
+<text x="160.0" y="815.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Gerencia regional</text>
+<line x1="150.10050506338834" y1="723.8994949366116" x2="169.89949493661166" y2="704.1005050633883" stroke="#1e1e1e" stroke-width="2"/>
+<line x1="232" y1="745" x2="474" y2="712" stroke="#1e1e1e" stroke-width="1"/>
+<text x="1260.0" y="466.67" font-size="11" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">«actor de negocio»</text>
+<ellipse cx="1260.0" cy="494.0" rx="14.0" ry="14.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="1260" y1="508" x2="1260" y2="544" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="1236" y1="520" x2="1284" y2="520" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="1260" y1="544" x2="1240" y2="574" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="1260" y1="544" x2="1280" y2="574" stroke="#1e1e1e" stroke-width="1"/>
+<text x="1260.0" y="595.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Proveedor de</text>
+<text x="1260.0" y="615.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">SMS / email</text>
+<line x1="1250.1005050633883" y1="503.8994949366117" x2="1269.8994949366115" y2="484.10050506338837" stroke="#1e1e1e" stroke-width="2"/>
+<line x1="1188" y1="533" x2="682" y2="519" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="1188" y1="550" x2="836" y2="626" stroke="#1e1e1e" stroke-width="1"/>
+<text x="1260.0" y="706.67" font-size="11" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">«actor de negocio»</text>
+<ellipse cx="1260.0" cy="734.0" rx="14.0" ry="14.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="1260" y1="748" x2="1260" y2="784" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="1236" y1="760" x2="1284" y2="760" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="1260" y1="784" x2="1240" y2="814" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="1260" y1="784" x2="1280" y2="814" stroke="#1e1e1e" stroke-width="1"/>
+<text x="1260.0" y="835.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Sucursal</text>
+<line x1="1250.1005050633883" y1="743.8994949366116" x2="1269.8994949366115" y2="724.1005050633883" stroke="#1e1e1e" stroke-width="2"/>
+<line x1="1188" y1="784" x2="766" y2="841" stroke="#1e1e1e" stroke-width="1"/>
+<text x="160.0" y="916.67" font-size="11" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">«actor de negocio»</text>
+<ellipse cx="160.0" cy="944.0" rx="14.0" ry="14.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="160" y1="958" x2="160" y2="994" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="136" y1="970" x2="184" y2="970" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="160" y1="994" x2="140" y2="1024" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="160" y1="994" x2="180" y2="1024" stroke="#1e1e1e" stroke-width="1"/>
+<text x="160.0" y="1045.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Bodega central</text>
+<line x1="150.10050506338834" y1="953.8994949366116" x2="169.89949493661166" y2="934.1005050633883" stroke="#1e1e1e" stroke-width="2"/>
+<line x1="232" y1="974" x2="483" y2="935" stroke="#1e1e1e" stroke-width="1"/>
+</svg>

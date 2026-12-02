@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="90 0 1290 600" width="1290" height="600" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="gen" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto"><polygon points="0,0 12,6 0,12" fill="#ffffff" stroke="#1e1e1e" stroke-width="1"/></marker><marker id="flecha" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto"><polygon points="0,0 10,5 0,10" fill="#1e1e1e"/></marker></defs>
+<rect x="90" y="0" width="1290" height="600" fill="#ffffff"/>
+<rect x="420" y="40" width="920" height="520" rx="12" fill="#f5f5f5" stroke="#1e1e1e" stroke-width="2"/>
+<text x="880.0" y="67.52" font-size="16" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Sistema FerreExpress: CUN-04 Abastecer y controlar el inventario</text>
+<ellipse cx="635.0" cy="168.0" rx="165.0" ry="48.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="635.0" y="163.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">CU-09 Cargar el inventario</text>
+<text x="635.0" y="182.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">de la bodega central</text>
+<ellipse cx="635.0" cy="428.0" rx="165.0" ry="48.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="635.0" y="423.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">CU-12 Registrar recepción y</text>
+<text x="635.0" y="442.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">ajustes de stock en sucursal</text>
+<ellipse cx="1125.0" cy="428.0" rx="165.0" ry="48.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<text x="1125.0" y="423.55" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">CU-11 Autenticarse</text>
+<text x="1125.0" y="442.3" font-size="15" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">con su rol</text>
+<ellipse cx="200.0" cy="124.0" rx="14.0" ry="14.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="200" y1="138" x2="200" y2="174" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="176" y1="150" x2="224" y2="150" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="200" y1="174" x2="180" y2="204" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="200" y1="174" x2="220" y2="204" stroke="#1e1e1e" stroke-width="1"/>
+<text x="200.0" y="223.58" font-size="14" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">ERP legado</text>
+<ellipse cx="200.0" cy="384.0" rx="14.0" ry="14.0" fill="none" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="200" y1="398" x2="200" y2="434" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="176" y1="410" x2="224" y2="410" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="200" y1="434" x2="180" y2="464" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="200" y1="434" x2="220" y2="464" stroke="#1e1e1e" stroke-width="1"/>
+<text x="200.0" y="483.58" font-size="14" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">Vendedor</text>
+<line x1="272" y1="176" x2="470" y2="171" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="272" y1="436" x2="470" y2="431" stroke="#1e1e1e" stroke-width="1"/>
+<line x1="800" y1="428" x2="960" y2="428" stroke="#1e1e1e" stroke-width="1" stroke-dasharray="8 6" marker-end="url(#flecha)"/>
+<text x="880.0" y="395.64" font-size="12" fill="#1e1e1e" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4" stroke-linejoin="round">«include»</text>
+</svg>
