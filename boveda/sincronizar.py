@@ -24,6 +24,12 @@ EXCEPCIONES LEGITIMAS (no se espejan, y no cuentan como desfase)
     CLAUDE.md    el vault tiene el suyo; el repo del tutor tiene otro en su raiz
 
 Este script SI se espeja, y se valida a si mismo como cualquier otro archivo.
+
+FRENO (2026-12-02)
+Desde octubre de 2026 la copia viva es la boveda (MCP-AYD): el vault de SO2_MT quedo en
+agosto. Copiar "del vault a la boveda" a ciegas borraria ese trabajo. Por eso --aplicar se
+niega si la boveda tiene archivos que el vault no tiene, o versiones mas nuevas que las del
+vault. Revisa el informe y, solo si estas seguro, usa --forzar.
 """
 
 import argparse
@@ -65,6 +71,8 @@ def main():
     ap = argparse.ArgumentParser(add_help=True)
     ap.add_argument("--aplicar", action="store_true",
                     help="copia del vault a la boveda lo que falte o difiera")
+    ap.add_argument("--forzar", action="store_true",
+                    help="aplica aunque la boveda tenga cambios mas nuevos (peligroso)")
     ap.add_argument("--raiz-vault", default=VAULT)
     ap.add_argument("--raiz-tutor", default=TUTOR)
     a = ap.parse_args()
@@ -105,6 +113,15 @@ def main():
     if desfases == 0:
         print("\n  OK: los dos lados son identicos "
               "(excepto .claude/ y CLAUDE.md, que no se espejan)")
+
+    mas_nuevos_en_boveda = [k for k in distintos
+                             if os.path.getmtime(B[k]) > os.path.getmtime(A[k])]
+    if a.aplicar and (solo_boveda or mas_nuevos_en_boveda) and not a.forzar:
+        print("\n  FRENO: la boveda tiene trabajo que el vault no tiene "
+              f"({len(solo_boveda)} archivos solo en la boveda, "
+              f"{len(mas_nuevos_en_boveda)} mas nuevos en la boveda).")
+        print("  No se copio nada. Revisa el informe; si de verdad queres pisarlos, usa --forzar.")
+        return 1
 
     if a.aplicar and (solo_vault or distintos):
         print("\n  --aplicar: copiando del vault a la boveda")

@@ -199,6 +199,7 @@ estructurales (relacionar clases), comportamiento (responsabilidades y comunicac
 
 ## Notas relacionadas
 
+- Fichas por patrón (complemento, con código): [[Patrones creacionales]], [[Patrones estructurales]], [[Patrones de comportamiento I]], [[Patrones de comportamiento II]]
 - [[Patrones arquitectónicos]] — el otro tipo de patrón, y la tabla que los compara
 - [[Estilos arquitectónicos]] — el nivel de mayor alcance, que contiene a los patrones
 - [[Tácticas y patrones arquitectónicos]] — el uso de "patrón" en el SAIP (complemento)

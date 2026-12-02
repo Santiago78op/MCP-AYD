@@ -211,6 +211,7 @@ relacionados). Estilo ⊃ patrón arquitectónico ⊃ patrón de diseño.*
 
 ## Notas relacionadas
 
+- Fichas por patrón (complemento, con código): [[Patrones arquitectónicos I]], [[Patrones arquitectónicos II]]
 - [[Patrones de diseño]] — el tipo de patrón de menor impacto, y sus tres familias
 - [[Estilos arquitectónicos]] — el nivel de mayor alcance, que contiene a los patrones arquitectónicos
 - [[Tácticas y patrones arquitectónicos]] — la definición de patrón del SAIP (complemento) y su relación con las tácticas

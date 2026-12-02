@@ -92,6 +92,7 @@ Nota de entrada de la bóveda. Desde acá navego todo.
 
 - [[Patrones de diseño]] — impacto relativo, las tres familias, la lista de 25
 - [[Patrones arquitectónicos]] — gran impacto sobre el componente, la lista de 13, estilo ⊃ patrón arquitectónico ⊃ patrón de diseño, **alcance ≠ impacto**
+- Fichas por patrón (complemento, migradas del segundo cerebro 2026-12-02): [[Patrones creacionales]], [[Patrones estructurales]], [[Patrones de comportamiento I]], [[Patrones de comportamiento II]], [[Patrones arquitectónicos I]], [[Patrones arquitectónicos II]]
 - [[Arquitectura de referencia]] — modelo de referencia + patrón → arquitectura de referencia; la tabla de tipos de la **arquitectura candidata**
 - [[Catálogo de estilos arquitectónicos]] — las familias (llamada y retorno incluye capas y MVC) y el árbol C&C; **sus dos taxonomías no coinciden**
 
