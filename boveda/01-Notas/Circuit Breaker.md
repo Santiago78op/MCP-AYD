@@ -137,6 +137,8 @@ Para la interfaz es la diferencia entre "el botón no responde por 30 segundos" 
 
 - [[Patrones arquitectónicos II]] — la familia y cómo distinguir sus patrones
 - [[Patrones arquitectónicos]] — lo que dio la clase
+- [[Bulkhead]] — limita cuánto se gasta en un destino; su diferencia con este patrón está ahí
+- [[Contrapresión]] — qué hacer con el exceso de carga
 
 ## Preguntas de repaso
 

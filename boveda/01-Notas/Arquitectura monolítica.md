@@ -123,6 +123,7 @@ canjes en [[Estilos arquitectónicos]] §9.
 - [[Arquitectura en la nube]] — dónde se despliega (el caso Prime Video corre en AWS)
 - [[Atributos de calidad]] — escalabilidad, mantenibilidad, rendimiento
 - [[Diagrama de despliegue]] — "requiere desplegar toda la aplicación"
+- [[Arquitectura de microservicios]] — el contraste (complemento) · [[Strangler Fig]] — cómo se pasa de uno a otro
 
 ## Preguntas de repaso
 

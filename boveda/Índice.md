@@ -93,6 +93,7 @@ Nota de entrada de la bóveda. Desde acá navego todo.
 - [[Patrones de diseño]] — impacto relativo, las tres familias, la lista de 25
 - [[Patrones arquitectónicos]] — gran impacto sobre el componente, la lista de 13, estilo ⊃ patrón arquitectónico ⊃ patrón de diseño, **alcance ≠ impacto**
 - Fichas por patrón (complemento, migradas del segundo cerebro 2026-12-02): [[Patrones creacionales]], [[Patrones estructurales]], [[Patrones de comportamiento I]], [[Patrones de comportamiento II]], [[Patrones arquitectónicos I]], [[Patrones arquitectónicos II]]
+- Patrones de microservicios y resiliencia (**complemento**, 2026-12-28), fuera de la lista de 13: [[Patrones arquitectónicos III]] — [[Transactional Outbox]], [[Saga]], [[CQRS]], [[Event Sourcing]], [[Strangler Fig]], [[Bulkhead]], [[Contrapresión]], [[Arquitectura hexagonal]] · y el estilo [[Arquitectura de microservicios]]
 - [[Arquitectura de referencia]] — modelo de referencia + patrón → arquitectura de referencia; la tabla de tipos de la **arquitectura candidata**
 - [[Catálogo de estilos arquitectónicos]] — las familias (llamada y retorno incluye capas y MVC) y el árbol C&C; **sus dos taxonomías no coinciden**
 
@@ -155,6 +156,7 @@ Nota de entrada de la bóveda. Desde acá navego todo.
 - [[Flashcards - Diagrama de despliegue]] (34 tarjetas) — 11 de clase (capturas_U2)
 - [[Flashcards - Estilos arquitectónicos]] (58 tarjetas) — 31 de clase (capturas_U2 y capturas_U2_F2)
 - [[Flashcards - Patrones de diseño y arquitectónicos]] (14 tarjetas) — de clase (capturas_U2_F2)
+- [[Flashcards - Patrones de microservicios y resiliencia]] (18 tarjetas) — **complemento**, no es de clase
 - [[Flashcards - Arquitectura de referencia y catálogo]] (15 tarjetas) — de clase (capturas_U2_F2)
 - [[Flashcards - Arquitectura en capas]] (15 tarjetas) — de clase (capturas_U2_F3)
 - [[Flashcards - Flujo de datos]] (15 tarjetas) — de clase (capturas_U2_F3)

@@ -675,6 +675,7 @@ Los dos piden el mismo artefacto: el método para dibujarlo está en
 - [[Diagrama de despliegue]] — donde se ven los niveles físicos
 - [[Categorías de estructuras]] — módulos vs asignación
 - [[Atributos de calidad]] — escalabilidad y mantenibilidad
+- [[Arquitectura hexagonal]] — la alternativa que piensa en adentro y afuera (complemento)
 
 ## Preguntas de repaso
 

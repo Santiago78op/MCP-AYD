@@ -72,6 +72,7 @@ Esta nota agrupa los cinco de **integración y comunicación**: cómo viajan los
 ## Notas relacionadas
 
 - [[Patrones arquitectónicos]]
+- [[Patrones arquitectónicos III]] — los patrones de microservicios y resiliencia que no están en la lista de 13
 
 ## Preguntas de repaso
 

@@ -405,6 +405,8 @@ resuelven un aspecto dentro de él.
 - [[Arquitectura monolítica]] — el "antes de SOA": *"Silos aislados - Cerrados - Monolíticos"*
 - [[Arquitectura en la nube]] — su diagrama del portal bancario usa *Service Bus* → *Servicios SOAP*
 - [[Interfaces de componentes]] — para no confundir la interfaz de un componente con un servicio SOA
+- [[Arquitectura de microservicios]] — el estilo vecino (complemento), con la tabla de diferencias
+- [[Saga]] — orquestación y coreografía aplicadas a la consistencia de datos (complemento)
 
 ## Preguntas de repaso
 

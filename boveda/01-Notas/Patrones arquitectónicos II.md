@@ -95,6 +95,7 @@ Es el recorrido de [[Drivers arquitectónicos]]: cada patrón entra al diseño p
 ## Notas relacionadas
 
 - [[Patrones arquitectónicos]]
+- [[Patrones arquitectónicos III]] — los patrones de microservicios y resiliencia que no están en la lista de 13
 
 ## Preguntas de repaso
 

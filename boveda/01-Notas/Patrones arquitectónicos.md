@@ -219,6 +219,7 @@ relacionados). Estilo ⊃ patrón arquitectónico ⊃ patrón de diseño.*
 - [[Arquitectura en la nube]] — donde viven varios de su lista (load balance, service discovery, circuit breaker)
 - [[Llamada a procedimiento remoto]] · [[Modelo-Vista-Controlador]] — patrones arquitectónicos de llamada y retorno que la clase desarrolló fuera de la lista de 13
 - [[Arquitectura orientada a servicios]] — el estilo al que pertenecen Service Registry, Service Discovery y API Gateway
+- [[Patrones arquitectónicos III]] — **complemento**, fuera de la lista de 13: Outbox, Saga, CQRS, Event Sourcing, Strangler Fig, Bulkhead, contrapresión y hexagonal
 
 ## Preguntas de repaso
 

@@ -137,6 +137,7 @@ El correo electrónico es el caso clásico: cada servidor guarda el mensaje ante
 
 - [[Patrones arquitectónicos I]] — la familia y cómo distinguir sus patrones
 - [[Patrones arquitectónicos]] — lo que dio la clase
+- [[Transactional Outbox]] — guardar el mensaje en la misma transacción que el negocio
 
 ## Preguntas de repaso
 

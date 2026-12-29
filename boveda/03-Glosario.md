@@ -17,6 +17,7 @@ líneas y el enlace a la nota donde se explica a fondo.
 - **Actor del negocio** — Rol que alguien o algo juega cuando interactúa con el negocio para beneficiarse de sus resultados. Siempre modela algo *fuera* del negocio. → [[Actor del negocio]]
 - **Actor del negocio (notación)** — Monigote con una **barra diagonal cruzando la cabeza**; el CUN es una elipse con la diagonal en el borde. Sin la diagonal es un actor/CU **del sistema**. → [[Convenios del diagrama de CUN]]
 - **AD (descripción arquitectónica)** — El producto de trabajo que expresa la arquitectura: "una colección de artefactos que documentan una arquitectura" (ISO 42010). → [[El ciclo del architecting]]
+- **Adaptador (hexagonal)** — Complemento. El código que conecta un puerto con una tecnología. **Primario** si inicia la conversación (API, prueba); **secundario** si lo usa la aplicación (base, broker). → [[Arquitectura hexagonal]]
 - **ADD (Attribute-Driven Design)** — Método del SAIP para diseñar la arquitectura convirtiendo drivers en estructuras, en rondas e iteraciones. → [[Guía - Drivers de calidad y restricción]]
 - **ADL (Lenguaje de descripción de arquitectura)** — Lenguaje textual formal ideado para describir una arquitectura software en términos de componentes y conectores. Una de las tres formas de modelarla, con UML y los diagramas de bloque. → [[Lenguajes de descripción de arquitectura]]
 - **Ágil (proceso)** — Proceso con cuatro rasgos: entrega rápida y frecuente, respuesta al cambio, arquitecturas que **emergen de equipos autoorganizados** y autoexamen del equipo. → [[Arquitectura y proceso de desarrollo]]
@@ -40,6 +41,7 @@ líneas y el enlace a la nota donde se explica a fondo.
 - **Arquitectura de referencia** — **En clase**: *"un modelo de referencia mapeado en elementos de software que cooperativamente implementan la funcionalidad definida en el modelo de referencia y flujos de datos entre ellos"*. Sale de modelo de referencia + patrón arquitectónico, y se adapta para llegar a la arquitectura de un sistema; **en sí no es una arquitectura**. En el flujo de Ambler es la que se reutiliza entre proyectos. → [[Arquitectura de referencia]]
 - **Arquitectura de software** — La organización fundamental de un sistema: sus componentes, la relación entre ellos y con el ambiente, y los principios que guían su diseño y evolución. → [[Arquitectura de software]]
 - **Arquitectura empresarial** — Dos usos de clase: la arquitectura de **toda la organización**, que cada proyecto refina (*Refine Enterprise Architecture*, Ambler), y el dominio de arriba de los cuatro: *"describe la estrategia de la empresa, los servicios ofrecidos, la organización y las capacidades empresariales"*. Los otros tres dominios: de aplicaciones, de la información y tecnológica. → [[Arquitectura empresarial]] · [[Proceso de diseño arquitectónico]]
+- **Arquitectura hexagonal (puertos y adaptadores)** — Complemento (Cockburn, 2005). La lógica queda adentro y habla con el exterior por interfaces propias (puertos); cada tecnología se conecta desde afuera con un adaptador. → [[Arquitectura hexagonal]]
 - **Arquitectura monolítica** — Agrupa toda la funcionalidad y servicios de la aplicación en una **base de código única**; escala verticalmente y se despliega entera. → [[Arquitectura monolítica]]
 - **Arquitectura N-Capas (en o por capas)** — Arquitectura multinivel donde a cada nivel se le confía una **misión simple**. **En clase** (capturas_U2_F3, 0): la capa externa sirve a la interfaz de usuario, las intermedias dan utilería y SW de aplicaciones, la interna es la interfaz con el sistema operativo; y es *"especialización de la arquitectura cliente-servidor"* (10). Capa y nivel se usan como sinónimos. → [[Arquitectura en capas]]
 - **Arquitectura orientada a servicios (SOA)** — **En clase**: *"la comunicación entre servicios, donde un servicio (cliente) realiza una solicitud (llamada) a otro servicio (proveedor) y espera una respuesta (retorno)"* (capturas_U2_F3, 33). Es de llamada y retorno **y** basada en eventos: *"puede usar motores de orquestación/coreografía e invocar servicios de forma asíncrona"* (34). → [[Arquitectura orientada a servicios]]
@@ -55,6 +57,7 @@ líneas y el enlace a la nota donde se explica a fondo.
 ## B
 
 - **Batch secuencial (secuencial por lotes)** — **En clase** (capturas_U2_F3, 28): *"los componentes son programas independientes; el supuesto es que cada paso se ejecuta hasta completarse antes que se inicie el siguiente"*. Estilo de la familia flujo de datos. → [[Arquitectura centrada en el flujo de datos]] §5
+- **Bulkhead (mamparo)** — Complemento (Nygard). Un cupo de recursos por destino, para que una falla agote solo el suyo. Limita **cuánto** se gasta; [[Circuit Breaker]] decide **si se sigue** llamando. → [[Bulkhead]]
 - **Bus de eventos** — **En clase** (*Calidad del Software*, láminas 19-23): *"componente central que recibe eventos de los publicadores y los distribuye a los suscriptores correspondientes"*, con un modelo de publicación-suscripción. En el diagrama de bloques es el *Event Router*. → [[Ejemplo resuelto - Sistema de Transporte READM]] §10
 
 ## C
@@ -83,13 +86,16 @@ líneas y el enlace a la nota donde se explica a fondo.
 - **Cliente y proveedor (en una dependencia)** — El cliente es el que depende; el proveedor, el que se depende. La flecha sale del cliente. → [[Relaciones y dependencias en UML]]
 - **Cliente-servidor** — **En clase**, miembro de llamada y retorno (capturas_U2_F3, 32): *"Clientes invocan servicios proporcionados por un servidor"* por request/reply; *"el cliente requiere conocer el servidor y el servicio a invocar; los servidores no conocen los clientes"*. También lo dio como 2 capas. → [[Arquitectura de llamada y retorno]] §3 · [[Arquitectura en capas]] §3
 - **CMMI** — Modelo de calidad de proceso más usado en empresas de software. Representación **escalonada**: 5 niveles de madurez (inicial, gestionado, definido, gestionado cuantitativamente, en optimización); **continua**: 6 niveles de capacidad (0 incompleto a 5). → [[Modelos de calidad del software]] §5
+- **Compensación (transacción compensatoria)** — Complemento. Operación posterior y visible que revierte el efecto de un paso ya confirmado de una saga. No es un `ROLLBACK`. → [[Saga]]
 - **Componente** — Pieza de software reemplazable que se define por las interfaces que ofrece y requiere; "la personificación en software de una clase" y puede implementar **más de una**. Tres tipos: de distribución, para trabajar en el producto, de ejecución. → [[Diagrama de componentes]]
 - **Composición** — Relación es-parte-de con rombo **macizo** en el todo: si muere el todo, mueren las partes. → [[Relaciones y dependencias en UML]]
 - **Comprobaciones** — Revisión, en cada etapa, de que los productos del diseño sean claros, correctos, completos y consistentes con los requerimientos y entre sí. → [[Proceso de diseño arquitectónico]]
 - **Concern** — El interés que un stakeholder tiene en la entidad de interés: performance, seguridad, mantenibilidad (ISO 42010). → [[Stakeholders]]
 - **Conector** — En las estructuras de componentes y conectores, el **vehículo de comunicación** entre los componentes, que son unidades de computación en ejecución. → [[Categorías de estructuras]]
 - **Contexto (del diseño)** — Una de las tres entradas del diseño arquitectónico: aspectos del negocio, de la estructura organizacional, tendencias actuales y tecnología disponible. → [[Qué se tiene en cuenta para el diseño]]
+- **Contrapresión (backpressure)** — Complemento. Cuando un componente no da abasto, se lo comunica a quien le manda trabajo para que baje el ritmo: colas con límite, cupos y rechazo temprano. → [[Contrapresión]]
 - **Core (diagrama)** — El diagrama de CUN de más alto nivel: **una sola elipse** que nombra el negocio o sistema completo, rodeada de todos los actores. → [[Ejemplos resueltos de casos de negocio]]
+- **CQRS (Command Query Responsibility Segregation)** — Complemento. Un modelo para cambiar la información y otro para leerla. No exige dos bases ni Event Sourcing. → [[CQRS]]
 - **Cumplimiento (subcaracterística)** — En ISO 9126, la capacidad de adherirse a normas, convenciones o legislación de una característica. La rueda de clase pone un *cumplimiento* en cada una de las seis. → [[Norma ISO 9126]] §5
 - **CUN expandidos** — Los CUN con relaciones de inclusión, extensión y generalización-especialización. → [[Caso de uso del negocio]]
 - **Curso alterno** — La variante, excepción o desvío del flujo de trabajo, contada en el texto del mismo caso de uso. → [[Descripción textual de casos de uso]]
@@ -142,6 +148,7 @@ líneas y el enlace a la nota donde se explica a fondo.
 - **Estructuras de localización** — El nombre que la lámina *Estructuras* da a las de **asignación**: relación entre los elementos de software y los ambientes externos donde el software es creado o ejecutado. → [[Categorías de estructuras]]
 - **Etapas de la arquitectura de la información** — Tres: **investigación**, **organización** y **diseño** (Ronda León, en la NT2). Se corresponden con Inicio, Elaboración y Construcción de RUP, y con Exploración, Planificación y Producción de XP. → [[Arquitectura de la información]] §5
 - **Etapas del método de diseño** — Las **ocho** de la Figura 2-8, en cuatro fases: requerimientos (drivers, alcance), diseño/refinamiento, experimentación (decisión, experimentar) y producción (planear, implementar). → [[Método de diseño centrado en la arquitectura]]
+- **Event Sourcing** — Complemento. Guardar todos los cambios como una secuencia de eventos y calcular el estado volviéndolos a aplicar: los eventos **son** la fuente de verdad. → [[Event Sourcing]]
 - **Extend (relación de extensión)** — Relación que agrega a un CU base una conducta opcional u optativa, que no siempre ocurre. → [[Relación de extensión extend]]
 - **Extremo cliente / extremo servidor** — En el diagrama de RPC de clase, las piezas que empaquetan, envían, reciben y desempaquetan, y ocultan la red al cliente y al servidor (fuera de clase: *stub* y *skeleton*). → [[Llamada a procedimiento remoto]]
 
@@ -170,6 +177,7 @@ líneas y el enlace a la nota donde se explica a fondo.
 
 ## I
 - **IaaS / PaaS / SaaS** — Modelos de nube: infraestructura (el dispositivo), plataforma (el entorno de ejecución), software listo para usar (el artefacto). → [[Diagrama de despliegue]]
+- **Idempotencia** — Complemento. Propiedad de una operación que, repetida, deja el mismo resultado que ejecutada una vez. La necesitan los consumidores de un outbox y los pasos de una saga. → [[Transactional Outbox]]
 - **Importancia y urgencia (de un CU)** — Dos campos de escala **cerrada** de la plantilla textual: importancia {vital, importante, quedaría bien} y urgencia {inmediatamente, hay presión, puede esperar}. → [[Descripción textual de casos de uso]]
 
 - **Importar / exportar (paquetes)** — `«import»` es una dependencia punteada del paquete que usa al usado, y solo da acceso a lo **público** (lo exportado). → [[Diagrama de paquetes]]
@@ -207,6 +215,7 @@ líneas y el enlace a la nota donde se explica a fondo.
 - **Mensaje síncrono / asíncrono** — El síncrono bloquea al emisor hasta la respuesta (cabeza llena, respuesta punteada); el asíncrono no espera (cabeza abierta). → [[Diagrama de secuencia]]
 - **Métrica directa / indirecta** — La directa se obtiene con un método de medición (objetivo o subjetivo); la indirecta se calcula con una fórmula a partir de otras métricas. Toda métrica tiene método y **escala**. → [[Calidad en uso]] §5
 - **Microkernel / plug-in** — Forma del estilo jerárquico: un núcleo con mecanismos mínimos y plug-ins que aportan la funcionalidad por interfaces fijas. → [[Estilos arquitectónicos]]
+- **Microservicios** — Estilo 6 de la lista de nueve de clase, **solo nombrado**. Complemento: una sola aplicación hecha de servicios pequeños, por capacidad de negocio, con datos propios y desplegables por separado. → [[Arquitectura de microservicios]]
 - **Modelo 4+1 vistas** — Las vistas lógica, de procesos, de despliegue/desarrollo y física, más la de escenarios. Según la clase las identifica el **RUP**, y existen porque la arquitectura la usan **distintos grupos de personas en distintos momentos**. → [[Modelo 4+1 vistas]]
 - **Modelo activo** — En MVC, el modelo que *"notificará a las vistas los cambios que en los datos pueda producir un agente externo"* (capturas_U2_F3, 45), sin pasar por el controlador. → [[Modelo-Vista-Controlador]]
 - **Modelo de calidad** — Según Scalone, documentos que integran las mejores prácticas y permiten medir los avances en calidad. Se clasifican en tres enfoques: **proceso**, **producto** y **calidad en uso**. → [[Modelos de calidad del software]]
@@ -217,6 +226,7 @@ líneas y el enlace a la nota donde se explica a fondo.
 - **Modelos semánticos (de un estilo)** — La parte de un estilo que permite entender las propiedades generales del sistema analizando las propiedades conocidas de sus partes. → [[Estilos arquitectónicos]]
 - **Moderación cautelosa** — La postura del libro frente a ágil: se produce menos documentación, pero incluso un equipo ágil grande necesita un número razonable de vistas. → [[Arquitectura y proceso de desarrollo]]
 - **MOF (Meta Object Facility)** — Estándar de la OMG con el que *"puede definirse cualquier lenguaje de modelado incluyendo UML"*; provee un repositorio de modelos y metamodelos. → [[Arquitectura dirigida por modelos MDA]] §5
+- **Monolito distribuido** — Complemento. Servicios separados que igual hay que desplegar juntos o que comparten tablas: el costo de la red sin la independencia. → [[Arquitectura de microservicios]]
 - **Muerte por mil cortes** — El deterioro de una arquitectura por la acción bienintencionada de quienes la modifican. → [[Tácticas y patrones arquitectónicos]]
 - **Multiplicidad** — Cuántas instancias de una clase participan en un extremo de la asociación (1, 0..1, *, 1..*). → [[Diagrama de clases]]
 
@@ -236,6 +246,7 @@ líneas y el enlace a la nota donde se explica a fondo.
 
 - **Observables / no observables vía ejecución** — Clasificación de Bass y otros (1998): observables, los que se determinan del comportamiento en tiempo de ejecución (disponibilidad, funcionalidad, confidencialidad, desempeño); no observables, los que se establecen durante el desarrollo (interoperabilidad, portabilidad, escalabilidad, mantenibilidad). → [[Atributos observables y no observables vía ejecución]]
 - **Orquestación / coreografía** — Los motores que, según la clase, hacen que SOA sea *event-based* (capturas_U2_F3, 34). Orquestación: un coordinador central; coreografía: cada servicio reacciona a los otros (definición: complemento). → [[Arquitectura orientada a servicios]]
+- **Outbox (Transactional Outbox)** — Complemento. Guardar el evento en la misma transacción que el cambio de negocio; un relevo lo publica después. Entrega **al menos una vez**. → [[Transactional Outbox]]
 
 ## P
 
@@ -261,6 +272,7 @@ líneas y el enlace a la nota donde se explica a fondo.
 - **Proceso de negocio** — Grupo de tareas lógicamente relacionadas, en cierta secuencia y manera, que emplean recursos de la organización para dar resultados en apoyo a sus objetivos. → [[Proceso de negocio]]
 - **PSM (Platform Specific Model)** — Modelo de MDA que *"describe el sistema de acuerdo con una tecnología de implementación determinada"*. Se genera del PIM por transformación. → [[Arquitectura dirigida por modelos MDA]] §2
 - **Puerto** — Punto del borde de un componente que agrupa interfaces relacionadas; habitual en caja blanca. → [[Diagrama de componentes]]
+- **Puerto (hexagonal)** — Complemento. Interfaz con un propósito que la aplicación define en sus palabras: lo que ofrece (entrada) o lo que necesita (salida). No confundir con el **puerto** de UML. → [[Arquitectura hexagonal]]
 - **Punto de extensión** — Lugar que el caso de uso **base declara** y que el caso extendido es el único autorizado a alterar. Es lo que hace a `«extend»` "más controlada" que la generalización. → [[Relación de extensión extend]]
 - **Punto de sensibilidad** — Decisión con efecto marcado sobre una respuesta de un atributo de calidad. → [[Evaluación de la arquitectura]]
 - **Punto de tradeoff** — Decisión a la que dos o más respuestas son sensibles, una mejorando y otra empeorando (ej.: la frecuencia del heartbeat). → [[Evaluación de la arquitectura]]
@@ -289,6 +301,7 @@ líneas y el enlace a la nota donde se explica a fondo.
 ## S
 
 - **Safety / security** — En la tabla de clase: *seguridad externa* (safety), ausencia de consecuencias catastróficas en el ambiente; *seguridad interna* (security), resistir intentos de uso no autorizados y negación del servicio. → [[Atributos observables y no observables vía ejecución]] §3
+- **Saga** — Complemento. Secuencia de transacciones locales entre servicios; si una falla, las anteriores se compensan. **Orquestada** (un coordinador) o **coreografiada** (cada uno reacciona a eventos). → [[Saga]]
 - **SCADA** — Sistema de supervisión, control y adquisición de datos para procesos industriales en tiempo real; ejemplo de clase de diagrama de bloques. → [[Diagrama de bloques de alto nivel]]
 - **Scrum** — Marco ágil de clase: tres roles (**Product Owner**, gestiona el backlog y el valor · **Scrum Master**, el proceso y los impedimentos · **Development Team**, autogestionado), sprints de 1 a 4 semanas y ceremonias (planning, daily, review, retrospective). En la arquitectura, la base se define en el primer sprint y se refina del 1 al n. El libro de Garland relata un proyecto que arrancó sin arquitecto (complemento). → [[Metodologías predictivas y ágiles]] · [[Proceso Scrum en la arquitectura de software]]
 - **Serializable** — *"Convertible en una corriente de bytes"*: condición para que un parámetro de RPC viaje por la red (capturas_U2_F3, 43). → [[Llamada a procedimiento remoto]]
@@ -296,6 +309,7 @@ líneas y el enlace a la nota donde se explica a fondo.
 - **Sistema** — Conjunto de componentes que cumplen una función o un conjunto de funciones específicas. → [[Arquitectura de software]]
 - **Stakeholder** — Individuo, equipo u organización con un interés en la entidad de interés (ISO 42010). Todo actor es stakeholder; no todo stakeholder es actor. → [[Stakeholders]]
 - **Stakeholders** — Participantes del proyecto; cada uno le exige al sistema atributos distintos y a menudo incompatibles. → [[Beneficios de la arquitectura de software]]
+- **Strangler Fig** — Complemento (Fowler). Reemplazar un sistema de a poco: una fachada desvía función por función a lo nuevo hasta que lo viejo se queda sin trabajo. → [[Strangler Fig]]
 - **Straw man (diseño)** — Empezar el diseño en cuanto exista cualquier descripción del sistema, marcándolo **claramente como preliminar**, para tener algo concreto que criticar. → [[Arquitectura y proceso de desarrollo]]
 - **Streamline** — El **flujo de información** entre el producto y una entidad externa en el diagrama de contexto. Se dibuja como flecha y **siempre lleva nombre**, en sustantivo. → [[Diagrama de contexto]]
 - **Súper-táctica** — Táctica tan fundamental que reaparece en casi todos los patrones: encapsular, restringir dependencias, usar un intermediario, abstraer servicios comunes. → [[Tácticas y patrones arquitectónicos]]

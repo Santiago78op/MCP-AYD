@@ -810,6 +810,7 @@ servidor propio o en la nube, y lo que cambia son los atributos de calidad alcan
 - [[Diagrama de despliegue]] — la estructura de asignación
 - [[Atributos de calidad]] — lo que cada estilo favorece o sacrifica
 - [[Matriz de trazabilidad de requisitos]] — cómo se justifica la elección de un estilo
+- [[Arquitectura de microservicios]] — el estilo 6 de la lista de nueve, desarrollado como **complemento**
 
 ## Preguntas de repaso
 

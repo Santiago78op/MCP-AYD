@@ -119,6 +119,8 @@ Se combina con **Access Token**, **Service Discovery** y **Circuit Breaker**. En
 
 - [[Patrones arquitectónicos II]] — la familia y cómo distinguir sus patrones
 - [[Patrones arquitectónicos]] — lo que dio la clase
+- [[Strangler Fig]] — la fachada como herramienta de migración
+- [[Contrapresión]] — el límite de entrada
 
 ## Preguntas de repaso
 
